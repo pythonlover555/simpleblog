@@ -1,5 +1,5 @@
 class PostsController < ApplicationController
-    http_basic_authenticate_with name: "dragon", password:"1234", except: [:index, :show]
+    http_basic_authenticate_with name: "dragon", password: "1234", except: [ :index, :show ]
 
     def index
         @posts = Post.all
@@ -17,12 +17,11 @@ class PostsController < ApplicationController
         # render plain: params[:post].inspect
         @post = Post.new(post_params)
 
-        if(@post.save)
+        if @post.save
             redirect_to @post
         else
-            render 'new', status: :unprocessable_entity
+            render "new", status: :unprocessable_entity
         end
-
     end
 
     def edit
@@ -31,10 +30,10 @@ class PostsController < ApplicationController
 
     def update
         @post = Post.find(params[:id])
-        if(@post.update(post_params))
+        if @post.update(post_params)
             redirect_to @post
         else
-            render 'edit', status: :unprocessable_entity
+            render "edit", status: :unprocessable_entity
         end
     end
 
